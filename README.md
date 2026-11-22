@@ -95,7 +95,7 @@ This stage writes the tracked poses to `Results/exp1/memory_pool.pth` and saves 
 
 ### 2. Reconstruction Texture Learning
 
-Run RTL with the tracking result from the first stage:
+The current `texture_learning.py` implements the fixed-pose texture-learning baseline after pose tracking. It optimizes the instrument appearance while keeping the estimated poses fixed. Run it with:
 
 ```bash
 python texture_learning.py \
@@ -104,7 +104,16 @@ python texture_learning.py \
     --pretrain_params pretrain_3dgs_dense_param
 ```
 
-By default, this command reads `Results/exp1/memory_pool.pth`. It uses the frames listed in `training_iterations.txt`; when that file is empty, it uses all tracked frames not listed in `testing_iterations.txt`. The four trained instrument-part models and the updated `memory_pool.pth` are saved in `Results/exp1/`. Use `--texture_learning_iterations` to change the number of RTL steps, or `--memory_pool <path>` to load a tracking result from another location.
+By default, this command reads `Results/exp1/memory_pool.pth`. It uses the frames listed in `training_iterations.txt`; when that file is empty, it uses all tracked frames not listed in `testing_iterations.txt`. The four trained instrument-part models and the updated `memory_pool.pth` are saved in `Results/exp1/`. Use `--texture_learning_iterations` to change the number of texture-learning steps, or `--memory_pool <path>` to load a tracking result from another location.
+
+#### TODO
+
+The RTL versions will be released upon acceptance.
+
+- [x] Fixed-pose texture-learning baseline (`texture_learning.py`)
+- [ ] RTL for the in-house dataset
+- [ ] RTL for EndoVis
+- [ ] RTL for the SA-RARP subset
 
 ## Inference and Evaluation
 
