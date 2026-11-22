@@ -89,10 +89,19 @@ python pose_tracking.py --source_path data/surgpose_sample --exp_name exp1
 ```
 
 ### Texture Learning
-To learn the instrument appearances, run the following example command:
+The current `texture_learning.py` implements the fixed-pose texture-learning baseline after pose tracking. It optimizes the instrument appearance while keeping the estimated poses fixed. Run it with:
 ```
 python texture_learning.py --source_path data/surgpose_sample --exp_name exp1
 ```
+
+#### TODO
+
+The RTL versions will be released upon acceptance.
+
+- [x] Fixed-pose texture-learning baseline (`texture_learning.py`)
+- [ ] RTL for the in-house dataset
+- [ ] RTL for EndoVis
+- [ ] RTL for the SA-RARP subset
 
 ## Evaluation
 
